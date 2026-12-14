@@ -1,0 +1,33 @@
+name: Refresh contributions and streaks
+
+on:
+  schedule:
+    - cron: '17 16 * * *'  # 00:17 in Shanghai
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: contribution-calendar
+
+jobs:
+  refresh:
+    if: github.repository == 'YanamiNeko/YanamiNeko' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install PNG support
+        run: npm ci --prefix scripts --ignore-scripts --no-fund --no-audit
+      - name: Refresh the contribution grid and streak stats
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/update-activity.cjs
+      - name: Save chart changes
+        run: |
+          git add -- img/activity.png img/streak.png img/streak-dark.png
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh contribution calendar and streaks"
+          git push

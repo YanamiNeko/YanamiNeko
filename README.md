@@ -44,8 +44,8 @@
 <h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./img/star-dark.png" /><img src="./img/star.png" width="307" alt="Open source contributions" /></picture></h3>
 
 <p align="center">
-  <a href="https://github.com/hust-open-atom-club/hustmirrors-waf-backend"><img src="./img/garmr.png" width="346" alt="Garmr · HUST Mirrors WAF backend · Preserved comments and formatting when editing configuration files." /></a>
-  <a href="https://github.com/casvisor/casvisor"><img src="./img/casvisor.png" width="346" alt="Casvisor · Fixed WebSocket input for Kubernetes pod terminals in PR #78." /></a>
+  <a href="https://github.com/hust-open-atom-club/hustmirrors-waf-backend"><img src="./img/garmr.png" width="346" alt="Garmr · Sole developer of the Go anti-abuse gateway for HUST Mirrors downloads." /></a>
+  <a href="https://github.com/casvisor/casvisor/pull/78"><img src="./img/casvisor.png" width="346" alt="Casvisor · Fixed WebSocket input for Kubernetes pod terminals in PR #78." /></a>
 </p>
 
 <h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./img/branch-dark.png" /><img src="./img/branch.png" width="188" alt="Coding activity" /></picture></h3>
